@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate TrustBlade Icons</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    canvas { border: 1px solid #ccc; margin: 10px; }
+    .container { display: flex; flex-wrap: wrap; gap: 20px; }
+    .icon-box { text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>TrustBlade Icon Generator</h1>
+  <p>Right-click each canvas and "Save image as" with the corresponding filename.</p>
+  <div class="container">
+    <div class="icon-box">
+      <canvas id="icon16" width="16" height="16"></canvas>
+      <p>icon16.png</p>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon32" width="32" height="32"></canvas>
+      <p>icon32.png</p>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon48" width="48" height="48"></canvas>
+      <p>icon48.png</p>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon128" width="128" height="128"></canvas>
+      <p>icon128.png</p>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const padding = size * 0.1;
+      const shieldSize = size - (padding * 2);
+
+      // Clear
+      ctx.clearRect(0, 0, size, size);
+
+      // Background circle
+      ctx.fillStyle = '#8b5cf6';
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Shield path
+      ctx.save();
+      ctx.translate(padding, padding);
+      ctx.scale(shieldSize/24, shieldSize/24);
+
+      ctx.strokeStyle = 'white';
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Shield shape
+      ctx.beginPath();
+      ctx.moveTo(12, 2);
+      ctx.lineTo(20, 5);
+      ctx.lineTo(20, 12);
+      ctx.quadraticCurveTo(20, 18, 12, 22);
+      ctx.quadraticCurveTo(4, 18, 4, 12);
+      ctx.lineTo(4, 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    ['icon16', 'icon32', 'icon48', 'icon128'].forEach(id => {
+      drawIcon(document.getElementById(id));
+    });
+  </script>
+</body>
+</html>

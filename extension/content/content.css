@@ -1,0 +1,33 @@
+/* TrustBlade Content Script Styles */
+
+.trustblade-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 2px 8px !important;
+  margin-left: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: opacity 0.2s, transform 0.2s !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  border: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.trustblade-badge:hover {
+  opacity: 0.9 !important;
+  transform: scale(1.02) !important;
+}
+
+.trustblade-badge:active {
+  transform: scale(0.98) !important;
+}
+
+.trustblade-badge svg {
+  flex-shrink: 0 !important;
+}
